@@ -1,0 +1,30 @@
+[Unit]
+Description=DCPurge Discord Moderation Purge Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/dcpurge
+EnvironmentFile=/opt/dcpurge/.env
+ExecStart=/opt/dcpurge/.venv/bin/python /opt/dcpurge/bot.py
+Restart=on-failure
+RestartSec=5
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dcpurge
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/dcpurge
+
+[Install]
+WantedBy=multi-user.target
